@@ -151,7 +151,7 @@ dl.readout dd { margin: 0; font-family: var(--font-mono); font-size: 12px; font-
   </section>
 
   <section class="legend">
-    <div><span class="phase-bar"></span>Colour = phase of ψ. Opposite colours = opposite sign.</div>
+    <div><span class="phase-bar"></span>color = phase of ψ. Opposite colours = opposite sign.</div>
     <div><span class="sw" style="background:#fff"></span>Nucleus (a point; true size ≈ 1/63,000 of a₀)</div>
     <div><span class="sw line" style="background:#9fe3ff"></span>Highlighted particle paths</div>
     <div><span class="sw line" style="background:rgba(200,212,255,.35)"></span>Ring of radius 5 a₀ ≈ 0.26 nm; vertical line = z axis</div>
@@ -191,7 +191,7 @@ function makeState(spec) {
 
 const _o = [0, 0];
 // Time factors a_k = c_k e^{-i E_k t}, relative to the first component's phase
-// (a global phase changes nothing physical, and it keeps colours steady for stationary states).
+// (a global phase changes nothing physical, and it keeps colors steady for stationary states).
 function timeFactors(state, t, out) {
   const E0 = state[0].b.E;
   for (let k = 0; k < state.length; k++) {
@@ -521,7 +521,7 @@ function stepParticles(state, pos, N, t, dt) {
     if (dtSim > 0 && !staticState) stepParticles(state, pos, N, simT, dtSim);
     simT += dtSim;
 
-    // Colour by phase, write positions (physics z -> scene y), and measure the centroid.
+    // color by phase, write positions (physics z -> scene y), and measure the centroid.
     timeFactors(state, simT, tf);
     let mx = 0, mz = 0;
     for (let i = 0; i < N; i++) {
