@@ -161,7 +161,7 @@ dl.readout dd { margin: 0; font-family: var(--font-mono); font-size: 12px; font-
   </section>
 
   <section class="legend">
-    <div><span class="phase-bar"></span>Colour = phase of ψ. Opposite colours = opposite sign.</div>
+    <div><span class="phase-bar"></span>color = phase of ψ. Opposite colors = opposite sign.</div>
     <div><span class="sw" style="background:#fff"></span>Nucleus (a point; true size ≈ 1/63,000 of a₀)</div>
     <div><span class="sw line" style="background:#9fe3ff"></span>Highlighted particle paths</div>
     <div><span class="sw line" style="background:rgba(200,212,255,.35)"></span>Ring of radius 5 a₀ ≈ 0.26 nm; vertical line = z axis</div>
@@ -214,7 +214,7 @@ function makeState(spec) {
 
 const _o = [0, 0];
 // Time factors a_k = c_k e^{-i E_k t}, relative to the first component's phase
-// (a global phase changes nothing physical, and it keeps colours steady for stationary states).
+// (a global phase changes nothing physical, and it keeps colors steady for stationary states).
 function timeFactors(state, t, out) {
   const E0 = state[0].b.E;
   for (let k = 0; k < state.length; k++) {
@@ -362,7 +362,7 @@ function stepParticles(state, pos, N, t, dt) {
     { id: '1s', group: 'stat', label: '1s', sub: 'n=1 · l=0 · m=0', spec: [['1s', 1]], ket: '|1s⟩', rate: 4,
       desc: '<strong>The ground state.</strong> A spherical cloud, densest at the nucleus, with most probable radius 1 a₀. Its density never changes, so it does not radiate. ψ is real, so the probability current is zero and every sampled position stays put.' },
     { id: '2s', group: 'stat', label: '2s', sub: 'n=2 · l=0 · 1 radial node', spec: [['2s', 1]], ket: '|2s⟩', rate: 4,
-      desc: '<strong>A sphere inside a shell.</strong> ψ changes sign at r = 2 a₀, a spherical node with no probability on it. The inner core and outer shell have opposite phase (opposite colours). Same energy as 2p. ψ is real, so nothing moves.' },
+      desc: '<strong>A sphere inside a shell.</strong> ψ changes sign at r = 2 a₀, a spherical node with no probability on it. The inner core and outer shell have opposite phase (opposite colors). Same energy as 2p. ψ is real, so nothing moves.' },
     { id: '3s', group: 'stat', label: '3s', sub: 'n=3 · l=0 · 2 radial nodes', spec: [['3s', 1]], ket: '|3s⟩', rate: 4,
       desc: '<strong>Three nested layers.</strong> Spherical nodes at r ≈ 1.90 a₀ and 7.10 a₀ split the cloud into a core and two shells, each with opposite sign to its neighbour. Real and motionless.' },
     { id: '3p0', group: 'stat', label: '3p, m=0', sub: 'n=3 · l=1 · 1 radial node', spec: [['3p0', 1]], ket: '|3p, m=0⟩', rate: 4,
@@ -380,7 +380,7 @@ function stepParticles(state, pos, N, t, dt) {
     { id: '3dx2', group: 'real', label: '3d<sub>x²−y²</sub>', sub: 'real · n=3', spec: [['3dx2', 1]], ket: '|3d_x²−y²⟩', rate: 4,
       desc: '<strong>Four lobes along the x and y axes.</strong> Built from m = ±2, rotated 45° from d_xy. The two orbitals have the same shape and different orientation.' },
     { id: '2p0', group: 'stat', label: '2p, m=0', sub: 'n=2 · l=1', spec: [['2p0', 1]], ket: '|2p, m=0⟩', rate: 4,
-      desc: '<strong>A dumbbell along z.</strong> The flat plane through the nucleus is a node where ψ = 0. The two lobes have opposite sign, shown as opposite colours. Still a stationary state: nothing moves.' },
+      desc: '<strong>A dumbbell along z.</strong> The flat plane through the nucleus is a node where ψ = 0. The two lobes have opposite sign, shown as opposite colors. Still a stationary state: nothing moves.' },
     { id: '2p+1', group: 'stat', label: '2p, m=+1', sub: 'n=2 · l=1', spec: [['2p+1', 1]], ket: '|2p, m=+1⟩', rate: 8,
       desc: '<strong>A ring with angular momentum ħ about z.</strong> The phase winds once around the axis, so probability circulates. The density is still constant in time: the cloud turns like a solid spinning wheel and no light is emitted.' },
     { id: '3d0', group: 'stat', label: '3d, m=0', sub: 'n=3 · l=2', spec: [['3d0', 1]], ket: '|3d, m=0⟩', rate: 4,
@@ -599,7 +599,7 @@ function stepParticles(state, pos, N, t, dt) {
     if (dtSim > 0 && !staticState) stepParticles(state, pos, N, simT, dtSim);
     simT += dtSim;
 
-    // Colour by phase, write positions (physics z -> scene y), and measure the centroid.
+    // color by phase, write positions (physics z -> scene y), and measure the centroid.
     timeFactors(state, simT, tf);
     let mx = 0, mz = 0, rsum = 0;
     const dens = document.getElementById('dens').checked;
